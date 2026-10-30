@@ -1,0 +1,263 @@
+{
+  "upstream": "https://github.com/compas-dev/compas.git",
+  "source_commit": "6fb509e1f1a831b9f0832aa3d67309b39cdefc62",
+  "removal_commit": "7e009ac0dd6b48a120041864308e10b499779ae3",
+  "source_path": "src/compas_ghpython",
+  "extracted_commit": "3e540d314fa9656e446c72c5eabf6810535d7e35",
+  "extracted_tag": "compas-extraction",
+  "method": "git-filter-repo 2.47.0; package source, LICENSE, and host-specific documentation only; ancestors of source_commit",
+  "files": {
+    "src/compas_ghpython/__init__.py": {
+      "mode": "100644",
+      "blob": "0580d4648a52d27f537a354651b13592b873bf30"
+    },
+    "src/compas_ghpython/components/Compas_FromJson/code.py": {
+      "mode": "100644",
+      "blob": "63a78196b99074a184b76c7d9329ca682b289e45"
+    },
+    "src/compas_ghpython/components/Compas_FromJson/icon.png": {
+      "mode": "100644",
+      "blob": "83db429984214337466a9c64dd5be8e8ec75eb0e"
+    },
+    "src/compas_ghpython/components/Compas_FromJson/metadata.json": {
+      "mode": "100644",
+      "blob": "053b84d471088116bb44897deebcd13254d97d9f"
+    },
+    "src/compas_ghpython/components/Compas_Info/code.py": {
+      "mode": "100644",
+      "blob": "6490c4a1346d737de21d544d4bc9ecc207ee68d2"
+    },
+    "src/compas_ghpython/components/Compas_Info/icon.png": {
+      "mode": "100644",
+      "blob": "b447b5ee1192e2c39db0d22b445204832be25497"
+    },
+    "src/compas_ghpython/components/Compas_Info/metadata.json": {
+      "mode": "100644",
+      "blob": "d5c3a05f196af6c75325978e252fd5967898eaab"
+    },
+    "src/compas_ghpython/components/Compas_RpcCall/code.py": {
+      "mode": "100644",
+      "blob": "bb4d38464cd08d74824dcd7802d3ae71baaad93c"
+    },
+    "src/compas_ghpython/components/Compas_RpcCall/icon.png": {
+      "mode": "100644",
+      "blob": "ced19f481c55e3c0098d2dc060246701909fbff4"
+    },
+    "src/compas_ghpython/components/Compas_RpcCall/metadata.json": {
+      "mode": "100644",
+      "blob": "cd9e353d605f0c76a3cf50bbb6367f17f90ca9af"
+    },
+    "src/compas_ghpython/components/Compas_ToJson/code.py": {
+      "mode": "100644",
+      "blob": "acb4de565d2f0bc570807e1ed45d781d00d543a3"
+    },
+    "src/compas_ghpython/components/Compas_ToJson/icon.png": {
+      "mode": "100644",
+      "blob": "ae685b735844f7df0e72bf9c6af1399ae465cf2d"
+    },
+    "src/compas_ghpython/components/Compas_ToJson/metadata.json": {
+      "mode": "100644",
+      "blob": "a19d5d9ab840882140a83b757e6c571105559489"
+    },
+    "src/compas_ghpython/components/Compas_ToRhinoGeometry/code.py": {
+      "mode": "100644",
+      "blob": "ed6795c472c3c9699f8e0ba36c966e85933411f9"
+    },
+    "src/compas_ghpython/components/Compas_ToRhinoGeometry/icon.png": {
+      "mode": "100644",
+      "blob": "88b3fdd3268eca63e535cf2388754609a3ed41c8"
+    },
+    "src/compas_ghpython/components/Compas_ToRhinoGeometry/metadata.json": {
+      "mode": "100644",
+      "blob": "8329fa38ac96aad2a2f3a3e1860664bf97690669"
+    },
+    "src/compas_ghpython/components/__init__.py": {
+      "mode": "100644",
+      "blob": "66241e8f8723b434907f1e053b87edd04985ac75"
+    },
+    "src/compas_ghpython/components_cpython/Compas_FromJson/code.py": {
+      "mode": "100644",
+      "blob": "a240e66f89625643259968f0e4547bbd9eecca03"
+    },
+    "src/compas_ghpython/components_cpython/Compas_FromJson/icon.png": {
+      "mode": "100644",
+      "blob": "83db429984214337466a9c64dd5be8e8ec75eb0e"
+    },
+    "src/compas_ghpython/components_cpython/Compas_FromJson/metadata.json": {
+      "mode": "100644",
+      "blob": "053b84d471088116bb44897deebcd13254d97d9f"
+    },
+    "src/compas_ghpython/components_cpython/Compas_Info/code.py": {
+      "mode": "100644",
+      "blob": "cd1d04c2f92d216cf2adda8d10321aaa366a3846"
+    },
+    "src/compas_ghpython/components_cpython/Compas_Info/icon.png": {
+      "mode": "100644",
+      "blob": "b447b5ee1192e2c39db0d22b445204832be25497"
+    },
+    "src/compas_ghpython/components_cpython/Compas_Info/metadata.json": {
+      "mode": "100644",
+      "blob": "d5c3a05f196af6c75325978e252fd5967898eaab"
+    },
+    "src/compas_ghpython/components_cpython/Compas_RpcCall/code.py": {
+      "mode": "100644",
+      "blob": "ba8aac94cdea29c9c811afa805977541d480c2ed"
+    },
+    "src/compas_ghpython/components_cpython/Compas_RpcCall/icon.png": {
+      "mode": "100644",
+      "blob": "ced19f481c55e3c0098d2dc060246701909fbff4"
+    },
+    "src/compas_ghpython/components_cpython/Compas_RpcCall/metadata.json": {
+      "mode": "100644",
+      "blob": "cd9e353d605f0c76a3cf50bbb6367f17f90ca9af"
+    },
+    "src/compas_ghpython/components_cpython/Compas_ToJson/code.py": {
+      "mode": "100644",
+      "blob": "6a587fde9713b2a0f15f7c16f8047bc9a2b1fcca"
+    },
+    "src/compas_ghpython/components_cpython/Compas_ToJson/icon.png": {
+      "mode": "100644",
+      "blob": "ae685b735844f7df0e72bf9c6af1399ae465cf2d"
+    },
+    "src/compas_ghpython/components_cpython/Compas_ToJson/metadata.json": {
+      "mode": "100644",
+      "blob": "a19d5d9ab840882140a83b757e6c571105559489"
+    },
+    "src/compas_ghpython/components_cpython/Compas_ToRhinoGeometry/code.py": {
+      "mode": "100644",
+      "blob": "f5679552a73f87bca71286d276554c3d0464254b"
+    },
+    "src/compas_ghpython/components_cpython/Compas_ToRhinoGeometry/icon.png": {
+      "mode": "100644",
+      "blob": "88b3fdd3268eca63e535cf2388754609a3ed41c8"
+    },
+    "src/compas_ghpython/components_cpython/Compas_ToRhinoGeometry/metadata.json": {
+      "mode": "100644",
+      "blob": "8329fa38ac96aad2a2f3a3e1860664bf97690669"
+    },
+    "src/compas_ghpython/drawing.py": {
+      "mode": "100644",
+      "blob": "bcbc11f925d9366216eebd7658ba11411e085a29"
+    },
+    "src/compas_ghpython/install.py": {
+      "mode": "100644",
+      "blob": "62ccf638cc435936ab6a5c3681fdff21beb64644"
+    },
+    "src/compas_ghpython/scene/__init__.py": {
+      "mode": "100644",
+      "blob": "edc7dc719987c0376c2a9ad7790be312389789c8"
+    },
+    "src/compas_ghpython/scene/boxobject.py": {
+      "mode": "100644",
+      "blob": "8a29aab9559b756787ae8d9a4b04e2a31831fca9"
+    },
+    "src/compas_ghpython/scene/brepobject.py": {
+      "mode": "100644",
+      "blob": "c0e89d6688f0017e4f8b58602e728a90354a6e40"
+    },
+    "src/compas_ghpython/scene/capsuleobject.py": {
+      "mode": "100644",
+      "blob": "834b9b637ab328f7b827d6161b4d4648662a38d7"
+    },
+    "src/compas_ghpython/scene/circleobject.py": {
+      "mode": "100644",
+      "blob": "286c00a4eca60d4363df9a7f419a022f548a681f"
+    },
+    "src/compas_ghpython/scene/coneobject.py": {
+      "mode": "100644",
+      "blob": "9365b431e7d698337de14e1cb4db44cf59a37c9e"
+    },
+    "src/compas_ghpython/scene/curveobject.py": {
+      "mode": "100644",
+      "blob": "4a4d2f77f695b6c8ddbaf7d52eb269a34fc12ae1"
+    },
+    "src/compas_ghpython/scene/cylinderobject.py": {
+      "mode": "100644",
+      "blob": "db83119bcce8e5730c7593ff3135516fa390f8d4"
+    },
+    "src/compas_ghpython/scene/ellipseobject.py": {
+      "mode": "100644",
+      "blob": "e60d84386e493a25d2978b4dc759cf8bf77b4c59"
+    },
+    "src/compas_ghpython/scene/frameobject.py": {
+      "mode": "100644",
+      "blob": "f2aa551beef5612690a54463a6ee791d95613317"
+    },
+    "src/compas_ghpython/scene/graphobject.py": {
+      "mode": "100644",
+      "blob": "c1537435fb63177f956a6d27fbd8f87bcd010fdd"
+    },
+    "src/compas_ghpython/scene/lineobject.py": {
+      "mode": "100644",
+      "blob": "21bed5beb8c0df5149ac5c68b0320ad883cd3c03"
+    },
+    "src/compas_ghpython/scene/meshobject.py": {
+      "mode": "100644",
+      "blob": "15e932efdc5142465129f1ec13b140cf64f46527"
+    },
+    "src/compas_ghpython/scene/planeobject.py": {
+      "mode": "100644",
+      "blob": "cd59d1d0c61583e091ce5b1bc80d7fa18c98efff"
+    },
+    "src/compas_ghpython/scene/pointobject.py": {
+      "mode": "100644",
+      "blob": "a61d3d14a69e2330aa7c3e4018312410c8725f23"
+    },
+    "src/compas_ghpython/scene/polygonobject.py": {
+      "mode": "100644",
+      "blob": "12fed6332970cf761c3b70ad9431ca8717fc0bf9"
+    },
+    "src/compas_ghpython/scene/polyhedronobject.py": {
+      "mode": "100644",
+      "blob": "7a71d948fffc8e62b015d5ed02dd1e8a1c9efb84"
+    },
+    "src/compas_ghpython/scene/polylineobject.py": {
+      "mode": "100644",
+      "blob": "1de08ea5d11fd4edf919d0c2269f0535e4b9e66d"
+    },
+    "src/compas_ghpython/scene/sceneobject.py": {
+      "mode": "100644",
+      "blob": "b1c1b0e54e3bbd0b954288bce367296b91f0f31b"
+    },
+    "src/compas_ghpython/scene/sphereobject.py": {
+      "mode": "100644",
+      "blob": "b57e9db0e449b65482e7c5e6c5a50474306595cd"
+    },
+    "src/compas_ghpython/scene/surfaceobject.py": {
+      "mode": "100644",
+      "blob": "91364c5d14252e8cd1e1fad44ae46ed3cd48e807"
+    },
+    "src/compas_ghpython/scene/torusobject.py": {
+      "mode": "100644",
+      "blob": "5155ed77e189cd66be758b41c3bb298933800ee9"
+    },
+    "src/compas_ghpython/scene/vectorobject.py": {
+      "mode": "100644",
+      "blob": "7ee766e72420b4ffdc41eb7fffaf3a03cd347205"
+    },
+    "src/compas_ghpython/scene/volmeshobject.py": {
+      "mode": "100644",
+      "blob": "acef60a8c438ac9f06e5fc62930921f6b3f50e2e"
+    },
+    "src/compas_ghpython/sets.py": {
+      "mode": "100644",
+      "blob": "54d346981add5f47338f436602bc8cef22c485b1"
+    },
+    "src/compas_ghpython/timer.py": {
+      "mode": "100644",
+      "blob": "70ec45bc18a5f6053768c79a2eacf85088f63a1a"
+    },
+    "src/compas_ghpython/uninstall.py": {
+      "mode": "100644",
+      "blob": "caa6b91b7387e0aa00f59629650a1b2d49f287ec"
+    },
+    "src/compas_ghpython/yak_template/icon.png": {
+      "mode": "100644",
+      "blob": "e3ff78cde634215c7effbea1fa99b25431239893"
+    },
+    "src/compas_ghpython/yak_template/manifest.yml": {
+      "mode": "100644",
+      "blob": "11a97b0a162f5d9bc286672ee8c85b2a8797964e"
+    }
+  }
+}
