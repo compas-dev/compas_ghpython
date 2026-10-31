@@ -1,11 +1,10 @@
 import io
 import os
+import sys
 import urllib
 import zipfile
 
-import compas
 import compas_rhino
-
 from compas_rhino import unload_modules  # noqa: F401
 
 try:
@@ -14,7 +13,7 @@ except ImportError:
     # We're not running inside Grasshopper, fail silently
     pass
 
-__version__ = "2.15.0"
+__version__ = "3.0.0.dev0"
 
 __all_plugins__ = [
     "compas_ghpython.install",
@@ -120,10 +119,10 @@ def get_grasshopper_managedplugin_path(version):
     version = compas_rhino._check_rhino_version(version)
     managedplugins = compas_rhino._get_rhino_managedplugins_path(version)
 
-    if compas.WINDOWS:
+    if sys.platform == "win32":
         gh_managedplugin_path = os.path.join(managedplugins, "Grasshopper")
 
-    elif compas.OSX:
+    elif sys.platform == "darwin":
         gh_managedplugin_path = os.path.join(managedplugins, "GrasshopperPlugin.rhp")
 
     else:

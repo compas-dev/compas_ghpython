@@ -5,10 +5,11 @@ When working in GH Python components, :class:`compas.scene.SceneObject` will aut
 """
 # ruff: noqa: F401
 
-from compas.plugins import plugin
-from compas.scene import register
-
+from compas.datastructures import Graph
+from compas.datastructures import Mesh
+from compas.datastructures import VolMesh
 from compas.geometry import Box
+from compas.geometry import Brep
 from compas.geometry import Capsule
 from compas.geometry import Circle
 from compas.geometry import Cone
@@ -17,23 +18,23 @@ from compas.geometry import Cylinder
 from compas.geometry import Ellipse
 from compas.geometry import Frame
 from compas.geometry import Line
+from compas.geometry import PlanarRegion
 from compas.geometry import Plane
 from compas.geometry import Point
+from compas.geometry import Pointcloud
 from compas.geometry import Polygon
+from compas.geometry import PolygonalSurface
 from compas.geometry import Polyhedron
 from compas.geometry import Polyline
 from compas.geometry import Sphere
 from compas.geometry import Surface
 from compas.geometry import Torus
 from compas.geometry import Vector
-from compas.geometry import Brep
+from compas.plugins import plugin
+from compas.scene import register
 
-from compas.datastructures import Mesh
-from compas.datastructures import Graph
-from compas.datastructures import VolMesh
-
-from .sceneobject import GHSceneObject
 from .boxobject import BoxObject
+from .brepobject import BrepObject
 from .capsuleobject import CapsuleObject
 from .circleobject import CircleObject
 from .coneobject import ConeObject
@@ -41,21 +42,21 @@ from .curveobject import CurveObject
 from .cylinderobject import CylinderObject
 from .ellipseobject import EllipseObject
 from .frameobject import FrameObject
+from .graphobject import GraphObject
 from .lineobject import LineObject
 from .meshobject import MeshObject
-from .graphobject import GraphObject
 from .planeobject import PlaneObject
+from .pointcloudobject import PointcloudObject
 from .pointobject import PointObject
 from .polygonobject import PolygonObject
 from .polyhedronobject import PolyhedronObject
 from .polylineobject import PolylineObject
+from .sceneobject import GHSceneObject
 from .sphereobject import SphereObject
 from .surfaceobject import SurfaceObject
 from .torusobject import TorusObject
 from .vectorobject import VectorObject
 from .volmeshobject import VolMeshObject
-from .brepobject import BrepObject
-
 
 # @plugin(category="drawing-utils", pluggable_name="clear", requires=["Grasshopper"])
 # def clear_GH(guids=None):
@@ -76,8 +77,11 @@ def register_scene_objects():
     register(Mesh, MeshObject, context="Grasshopper")
     register(Graph, GraphObject, context="Grasshopper")
     register(Plane, PlaneObject, context="Grasshopper")
+    register(Pointcloud, PointcloudObject, context="Grasshopper")
     register(Point, PointObject, context="Grasshopper")
     register(Polygon, PolygonObject, context="Grasshopper")
+    register(PlanarRegion, PolyhedronObject, context="Grasshopper")
+    register(PolygonalSurface, PolyhedronObject, context="Grasshopper")
     register(Polyhedron, PolyhedronObject, context="Grasshopper")
     register(Polyline, PolylineObject, context="Grasshopper")
     register(Sphere, SphereObject, context="Grasshopper")

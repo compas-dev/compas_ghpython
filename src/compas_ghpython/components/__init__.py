@@ -3,15 +3,15 @@ This package provides a small set of functions to easily install and uninstall u
 
 """
 
-
 import glob
 import os
+from shutil import copy as _copy
 
-from compas._os import remove_symlinks
-from compas._os import copy as _copy
-from compas_ghpython import get_grasshopper_userobjects_path
-from compas_rhino import _check_rhino_version
 import compas_rhino
+from compas_rhino import _check_rhino_version
+from compas_rhino._filesystem import remove_symlinks
+
+from compas_ghpython import get_grasshopper_userobjects_path
 
 
 def get_version_from_args():

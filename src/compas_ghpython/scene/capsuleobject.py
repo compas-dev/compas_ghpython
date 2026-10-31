@@ -1,4 +1,3 @@
-
 from compas.scene import GeometryObject
 from compas_rhino import conversions
 
@@ -18,7 +17,7 @@ class CapsuleObject(GHSceneObject, GeometryObject):
 
         """
         breps = conversions.capsule_to_rhino_brep(self.geometry)
-        transformation = conversions.transformation_to_rhino(self.transformation)
+        transformation = conversions.transformation_to_rhino(self.worldtransformation)
         for geometry in breps:
             geometry.Transform(transformation)
 

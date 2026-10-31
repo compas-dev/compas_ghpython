@@ -1,4 +1,3 @@
-
 from compas.geometry import Frame
 from compas.scene import GeometryObject
 from compas_rhino import conversions
@@ -37,7 +36,7 @@ class PlaneObject(GHSceneObject, GeometryObject):
             List of created Rhino geometries.
 
         """
-        frame = Frame.from_plane(self._item)
+        frame = Frame.from_plane(self.item)
         normal = conversions.line_to_rhino([frame.to_world_coordinates([0, 0, 0]), frame.to_world_coordinates([0, 0, self.scale])])
 
         vertices = [

@@ -1,4 +1,3 @@
-
 from compas.scene import GeometryObject
 from compas_rhino import conversions
 
@@ -16,7 +15,7 @@ class CurveObject(GHSceneObject, GeometryObject):
         list[:rhino:`Rhino.Geometry.Curve`]
 
         """
-        geometry = conversions.curve_to_rhino(self.geometry)
+        geometry = conversions.curve_to_rhino(self.geometry, domain=self.attributes.get("domain"))
         transformation = conversions.transformation_to_rhino(self.worldtransformation)
         geometry.Transform(transformation)
 
