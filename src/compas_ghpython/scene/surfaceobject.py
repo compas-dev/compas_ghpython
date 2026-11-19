@@ -19,7 +19,7 @@ class SurfaceObject(GHSceneObject, GeometryObject):
         if hasattr(self.geometry, "native_surface"):
             geometry = conversions.surface_to_rhino(self.geometry)
         else:
-            vertices, faces = self.geometry.to_vertices_and_faces()
+            vertices, faces = self.geometry.to_tessellation().to_vertices_and_triangles()
             geometry = conversions.vertices_and_faces_to_rhino(vertices, faces)
         geometry.Transform(conversions.transformation_to_rhino(self.worldtransformation))
 
