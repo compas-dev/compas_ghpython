@@ -68,3 +68,11 @@ def test_parent_transform_changes_are_visible_on_redraw():
         location = drawn[0]
         assert [location.X, location.Y, location.Z] == pytest.approx([x, 0, 0])
     assert list(point) == [0, 0, 0]
+
+
+def test_scene_detects_the_grasshopper_context_in_components(monkeypatch):
+    import scriptcontext
+
+    # Grasshopper components replace the Rhino document with a proxy document.
+    monkeypatch.setattr(scriptcontext, "doc", object())
+    assert Scene().context == "Grasshopper"

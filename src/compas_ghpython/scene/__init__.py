@@ -35,6 +35,7 @@ from compas.geometry import Vector
 import inspect
 
 from compas.scene import SceneObject
+from compas.scene import register_scene_context_detector
 from compas.scene import register_scene_operation
 
 from .boxobject import BoxObject
@@ -121,7 +122,16 @@ def clear(scene, sceneobject, runtime, resources):
     """Release a drawn scene object. Grasshopper owns its output geometry, so there is nothing to delete."""
 
 
+def is_running():
+    """Return whether code runs inside a Grasshopper component."""
+    import Rhino
+    import scriptcontext
+
+    return not isinstance(scriptcontext.doc, Rhino.RhinoDoc)
+
+
 def register_scene_operations():
-    """Register the draw and clear operations of the ``"Grasshopper"`` context."""
+    """Register the draw and clear operations and the detector of the ``"Grasshopper"`` context."""
     register_scene_operation("Grasshopper", SceneObject, "draw", draw)
     register_scene_operation("Grasshopper", SceneObject, "clear", clear)
+    register_scene_context_detector("Grasshopper", is_running)
