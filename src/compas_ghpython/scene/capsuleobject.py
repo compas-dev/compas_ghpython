@@ -1,10 +1,9 @@
-from compas.scene import GeometryObject
 from compas_rhino import conversions
 
 from .sceneobject import GHSceneObject
 
 
-class CapsuleObject(GHSceneObject, GeometryObject):
+class CapsuleObject(GHSceneObject):
     """Scene object for drawing capsule shapes."""
 
     def draw(self):

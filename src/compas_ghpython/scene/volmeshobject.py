@@ -1,5 +1,4 @@
 
-from compas.scene import VolMeshObject as BaseVolMeshObject
 from compas_rhino import conversions
 
 from .sceneobject import GHSceneObject
@@ -15,7 +14,7 @@ def _create_ngon(vertex_count):
     return list(range(vertex_count))
 
 
-class VolMeshObject(GHSceneObject, BaseVolMeshObject):
+class VolMeshObject(GHSceneObject):
     """Scene object for drawing volmesh data structures."""
 
     def draw(self):

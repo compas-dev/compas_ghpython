@@ -1,31 +1,27 @@
 from compas.geometry import Frame
-from compas.scene import GeometryObject
 from compas_rhino import conversions
 
 from .sceneobject import GHSceneObject
 
 
-class PlaneObject(GHSceneObject, GeometryObject):
+class PlaneObject(GHSceneObject):
     """Scene object for drawing planes.
 
     Parameters
     ----------
-    scale : float, optional
-        Scale factor that controls the visualisation size of the plane.
-        Default is ``1.0``.
-    **kwargs : dict, optional
-        Additional keyword arguments.
+    sceneobject : :class:`compas.scene.PlaneObject`
+        The stable scene object to draw.
 
     Attributes
     ----------
     scale : float
-        Scale factor that controls the visualisation size of the plane.
+        The half size of the drawn plane, taken from the ``size`` of the scene object.
 
     """
 
-    def __init__(self, scale=1.0, **kwargs):
-        super(PlaneObject, self).__init__(**kwargs)
-        self.scale = scale
+    def __init__(self, sceneobject):
+        super().__init__(sceneobject)
+        self.scale = sceneobject.size
 
     def draw(self):
         """Draw the frame.

@@ -15,13 +15,18 @@ and discovered through package metadata.
 ## Changes
 
 - Lightweight `compas.plugins` package entry points replace package scanning.
-- Host scene implementations use the current core item and transformation APIs.
-- `Pointcloud`, `PlanarRegion`, and `PolygonalSurface` have scene registrations.
+- `compas_ghpython` registers `draw` and `clear` operations for the
+  `"Grasshopper"` context instead of Grasshopper-specific scene-object classes.
+  Scene objects keep their core types, and the classes in
+  `compas_ghpython.scene` are transient conversion helpers.
+- Scene objects no longer accept Grasshopper-specific options such as
+  `disjoint` or `domain`.
+- `Pointcloud`, `PlanarRegion`, and `PolygonalSurface` can be drawn.
 - Analytic surfaces draw through sampled meshes; native Rhino NURBS surfaces
   remain native in Rhino and Grasshopper.
-- Unbounded Hyperbola/Parabola visualization samples parameter range `[-1, 1]`;
-  pass `domain=(start, end)` when creating a scene object to choose another range.
-- Use `Scene(context="Grasshopper")` and `SceneObject(item=geometry, context=...)`.
+- Unbounded Hyperbola/Parabola visualization samples parameter range `[-1, 1]`.
+- Use `Scene(context="Grasshopper")` and `scene.add(item)`, or pass the
+  context to `scene.draw(context="Grasshopper")`.
   Automatic context selection is ambiguous when multiple frontends register.
 
 ## Validation

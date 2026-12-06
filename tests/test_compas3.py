@@ -5,7 +5,7 @@ import pytest
 from compas.datastructures import Graph
 from compas.datastructures import Mesh
 from compas.datastructures import VolMesh
-from compas.scene import SceneObject
+from compas.scene import Scene
 
 pytest.importorskip("Rhino")
 
@@ -51,28 +51,20 @@ def specimens():
 @pytest.mark.parametrize("item", specimens(), ids=lambda item: type(item).__name__)
 def test_draw_compas3_geometry(item):
     before = item.__data__
-    obj = SceneObject(item=item, context="Grasshopper")
-    try:
-        drawn = obj.draw()
-        assert drawn
-        assert item.__data__ == before
-    finally:
-        pass
+    obj = Scene(context="Grasshopper").add(item)
+    drawn = obj.draw()
+    assert drawn
+    assert item.__data__ == before
 
 
 def test_parent_transform_changes_are_visible_on_redraw():
-    from compas.scene import Scene
-
     scene = Scene(context="Grasshopper")
     parent = scene.add_group("parent")
     point = g.Point(0, 0, 0)
     obj = scene.add(point, parent=parent)
     for x in [2, 4]:
         parent.transformation = g.Translation.from_vector([x, 0, 0])
-        try:
-            drawn = obj.draw()
-            location = drawn[0]
-            assert [location.X, location.Y, location.Z] == pytest.approx([x, 0, 0])
-        finally:
-            pass
+        drawn = obj.draw()
+        location = drawn[0]
+        assert [location.X, location.Y, location.Z] == pytest.approx([x, 0, 0])
     assert list(point) == [0, 0, 0]

@@ -1,12 +1,11 @@
 
 from compas.geometry import Point
-from compas.scene import GeometryObject
 from compas_rhino import conversions
 
 from .sceneobject import GHSceneObject
 
 
-class VectorObject(GHSceneObject, GeometryObject):
+class VectorObject(GHSceneObject):
     """Scene object for drawing vectors."""
 
     def draw(self, point=None):

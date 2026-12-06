@@ -1,11 +1,10 @@
 
-from compas.scene import GeometryObject
 from compas_rhino import conversions
 
 from .sceneobject import GHSceneObject
 
 
-class PolygonObject(GHSceneObject, GeometryObject):
+class PolygonObject(GHSceneObject):
     """Scene object for drawing polygons."""
 
     def draw(self):

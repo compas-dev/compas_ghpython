@@ -1,14 +1,13 @@
 """Point-cloud drawing in compas_ghpython."""
 
 import Rhino
-from compas.scene import GeometryObject
 from compas_rhino.conversions import point_to_rhino
 from compas_rhino.conversions import transformation_to_rhino
 
 from .sceneobject import GHSceneObject
 
 
-class PointcloudObject(GHSceneObject, GeometryObject):
+class PointcloudObject(GHSceneObject):
     """Draw a COMPAS point cloud as a native Rhino point cloud."""
 
     def draw(self):

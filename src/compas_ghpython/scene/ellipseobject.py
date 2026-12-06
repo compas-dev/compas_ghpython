@@ -1,11 +1,10 @@
 
-from compas.scene import GeometryObject
 from compas_rhino import conversions
 
 from .sceneobject import GHSceneObject
 
 
-class EllipseObject(GHSceneObject, GeometryObject):
+class EllipseObject(GHSceneObject):
     """Scene object for drawing ellipses."""
 
     def draw(self):

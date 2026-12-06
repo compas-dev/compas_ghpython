@@ -1,6 +1,8 @@
 """
-This package provides scene object plugins for visualising COMPAS objects in Grasshopper.
-When working in GH Python components, :class:`compas.scene.SceneObject` will automatically use the corresponding GHPython scene object for each COMPAS object type.
+This package provides the ``"Grasshopper"`` scene context for visualising COMPAS objects in Grasshopper.
+It registers ``draw`` and ``clear`` operations for the stable scene objects of
+:mod:`compas.scene`. Drawing converts the item of each scene object to Rhino
+geometry with a transient helper for its type.
 
 """
 # ruff: noqa: F401
@@ -30,8 +32,10 @@ from compas.geometry import Sphere
 from compas.geometry import Surface
 from compas.geometry import Torus
 from compas.geometry import Vector
-from compas.plugins import plugin
-from compas.scene import register
+import inspect
+
+from compas.scene import SceneObject
+from compas.scene import register_scene_operation
 
 from .boxobject import BoxObject
 from .brepobject import BrepObject
@@ -58,37 +62,66 @@ from .torusobject import TorusObject
 from .vectorobject import VectorObject
 from .volmeshobject import VolMeshObject
 
-# @plugin(category="drawing-utils", pluggable_name="clear", requires=["Grasshopper"])
-# def clear_GH(guids=None):
-#     pass
+HELPER_TYPES = {
+    Box: BoxObject,
+    Capsule: CapsuleObject,
+    Circle: CircleObject,
+    Cone: ConeObject,
+    Curve: CurveObject,
+    Cylinder: CylinderObject,
+    Ellipse: EllipseObject,
+    Frame: FrameObject,
+    Line: LineObject,
+    Mesh: MeshObject,
+    Graph: GraphObject,
+    Plane: PlaneObject,
+    Pointcloud: PointcloudObject,
+    Point: PointObject,
+    Polygon: PolygonObject,
+    PlanarRegion: PolyhedronObject,
+    PolygonalSurface: PolyhedronObject,
+    Polyhedron: PolyhedronObject,
+    Polyline: PolylineObject,
+    Sphere: SphereObject,
+    Surface: SurfaceObject,
+    Torus: TorusObject,
+    Vector: VectorObject,
+    VolMesh: VolMeshObject,
+    Brep: BrepObject,
+}
 
 
-@plugin(category="factories", requires=["Rhino"])
-def register_scene_objects():
-    register(Box, BoxObject, context="Grasshopper")
-    register(Capsule, CapsuleObject, context="Grasshopper")
-    register(Circle, CircleObject, context="Grasshopper")
-    register(Cone, ConeObject, context="Grasshopper")
-    register(Curve, CurveObject, context="Grasshopper")
-    register(Cylinder, CylinderObject, context="Grasshopper")
-    register(Ellipse, EllipseObject, context="Grasshopper")
-    register(Frame, FrameObject, context="Grasshopper")
-    register(Line, LineObject, context="Grasshopper")
-    register(Mesh, MeshObject, context="Grasshopper")
-    register(Graph, GraphObject, context="Grasshopper")
-    register(Plane, PlaneObject, context="Grasshopper")
-    register(Pointcloud, PointcloudObject, context="Grasshopper")
-    register(Point, PointObject, context="Grasshopper")
-    register(Polygon, PolygonObject, context="Grasshopper")
-    register(PlanarRegion, PolyhedronObject, context="Grasshopper")
-    register(PolygonalSurface, PolyhedronObject, context="Grasshopper")
-    register(Polyhedron, PolyhedronObject, context="Grasshopper")
-    register(Polyline, PolylineObject, context="Grasshopper")
-    register(Sphere, SphereObject, context="Grasshopper")
-    register(Surface, SurfaceObject, context="Grasshopper")
-    register(Torus, TorusObject, context="Grasshopper")
-    register(Vector, VectorObject, context="Grasshopper")
-    register(VolMesh, VolMeshObject, context="Grasshopper")
-    register(Brep, BrepObject, context="Grasshopper")
+def draw(scene, sceneobject, runtime):
+    """Convert a scene object to Rhino geometry for Grasshopper.
 
-    print("GH SceneObjects registered.")
+    Scene objects without an item, such as groups, draw nothing.
+
+    Returns
+    -------
+    list
+        The Rhino geometry.
+
+    Raises
+    ------
+    TypeError
+        If Grasshopper cannot draw the type of the item.
+
+    """
+    item = sceneobject.item
+    if item is None:
+        return []
+    for item_type in inspect.getmro(type(item)):
+        helper_type = HELPER_TYPES.get(item_type)
+        if helper_type is not None:
+            return helper_type(sceneobject).draw()
+    raise TypeError("Grasshopper cannot draw items of type {}.".format(type(item).__name__))
+
+
+def clear(scene, sceneobject, runtime, resources):
+    """Release a drawn scene object. Grasshopper owns its output geometry, so there is nothing to delete."""
+
+
+def register_scene_operations():
+    """Register the draw and clear operations of the ``"Grasshopper"`` context."""
+    register_scene_operation("Grasshopper", SceneObject, "draw", draw)
+    register_scene_operation("Grasshopper", SceneObject, "clear", clear)

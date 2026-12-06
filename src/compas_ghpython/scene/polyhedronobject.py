@@ -1,11 +1,10 @@
 
-from compas.scene import GeometryObject
 from compas_rhino import conversions
 
 from .sceneobject import GHSceneObject
 
 
-class PolyhedronObject(GHSceneObject, GeometryObject):
+class PolyhedronObject(GHSceneObject):
     """Scene object for drawing polyhedron shapes."""
 
     def draw(self):

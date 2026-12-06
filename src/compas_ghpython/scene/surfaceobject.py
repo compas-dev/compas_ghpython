@@ -1,10 +1,9 @@
-from compas.scene import GeometryObject
 from compas_rhino import conversions
 
 from .sceneobject import GHSceneObject
 
 
-class SurfaceObject(GHSceneObject, GeometryObject):
+class SurfaceObject(GHSceneObject):
     """Scene object for drawing surfaces."""
 
     def draw(self):

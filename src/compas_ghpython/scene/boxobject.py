@@ -1,11 +1,10 @@
 
-from compas.scene import GeometryObject
 from compas_rhino import conversions
 
 from .sceneobject import GHSceneObject
 
 
-class BoxObject(GHSceneObject, GeometryObject):
+class BoxObject(GHSceneObject):
     """Scene object for drawing box shapes."""
 
     def draw(self):

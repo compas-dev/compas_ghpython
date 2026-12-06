@@ -5,7 +5,7 @@ Draws COMPAS geometry in Grasshopper.
 
 from ghpythonlib.componentbase import executingcomponent as component
 
-from compas.scene import SceneObject
+from compas.scene import Scene
 
 
 class CompasToRhinoGeometry(component):
@@ -13,4 +13,4 @@ class CompasToRhinoGeometry(component):
         if not cg:
             return None
 
-        return SceneObject(item=cg).draw()
+        return Scene(context="Grasshopper").add(cg).draw()
