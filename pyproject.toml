@@ -81,3 +81,8 @@ replace = '__version__ = "{new_version}"'
 filename = "CHANGELOG.md"
 search = "## Unreleased"
 replace = "## [{new_version}] {now:%Y-%m-%d}"
+
+[[tool.bumpversion.files]]
+glob = "src/compas_ghpython/components_cpython/*/code.py"
+search = "# r: compas_ghpython>={current_version}"
+replace = "# r: compas_ghpython>={new_version}"

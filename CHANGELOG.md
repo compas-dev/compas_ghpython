@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Require `compas_ghpython` instead of `compas>=2.14.1` in the headers of the CPython Grasshopper components, so Rhino installs the COMPAS 3 packages. Releases bump the minimum version in the headers.
 - Leave meshes, polygons, polyhedra and volmeshes uncolored unless the scene object has a color other than the default white, so they show the Grasshopper preview instead of flat white vertex colors.
 - Remove `compas_ghpython.__all_plugins__`, which COMPAS 3 no longer reads. Plugins are registered through the `compas.plugins` entry points.
 - Update the end year of the copyright in `LICENSE` to 2026.
