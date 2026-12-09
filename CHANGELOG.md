@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Rewrite the installation, development and release instructions for the PyPI package and uv, and drop the pre-release development notes and versions.
 - Build the docs with MkDocs Material, an API reference from the docstrings, and versions deployed with mike, with the COMPAS logo, favicon and version selector of the COMPAS docs.
 - Fix the documented parameters of `create_id`, `MeshObject.draw` and `PolyhedronObject.draw`.
 - Declare `__all__` in `compas_ghpython.scene`, listing the names it re-exports. Star imports now import only those names.
