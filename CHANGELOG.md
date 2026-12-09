@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Declare `__all__` in `compas_ghpython.scene`, listing the names it re-exports. Star imports now import only those names.
 - Run CI and releases with `compas-actions` v2: lint, tests on Python 3.9 to 3.14, and distribution checks on every pull request; release pull requests from the `prepare release` workflow; publishing to PyPI with trusted publishing, a GitHub release and versioned docs when a release pull request merges.
 - Manage the project with uv: dependency groups replace the `dev` and `docs` extras. The version is read from `compas_ghpython.__version__` and bumped with bump-my-version, starting from `2.15.0`, the version the extracted code reported. Require `compas_rhino>=3,<4`.
 - Register a detector for the `"Grasshopper"` context, so `Scene()` selects it inside Grasshopper components again, while Rhino scripts get `"Rhino"`.

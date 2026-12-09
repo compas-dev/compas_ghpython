@@ -135,3 +135,30 @@ def register_scene_operations():
     register_scene_operation("Grasshopper", SceneObject, "draw", draw)
     register_scene_operation("Grasshopper", SceneObject, "clear", clear)
     register_scene_context_detector("Grasshopper", is_running)
+
+__all__ = [
+    "BoxObject",
+    "BrepObject",
+    "CapsuleObject",
+    "CircleObject",
+    "ConeObject",
+    "CurveObject",
+    "CylinderObject",
+    "EllipseObject",
+    "FrameObject",
+    "GraphObject",
+    "LineObject",
+    "MeshObject",
+    "PlaneObject",
+    "PointcloudObject",
+    "PointObject",
+    "PolygonObject",
+    "PolyhedronObject",
+    "PolylineObject",
+    "GHSceneObject",
+    "SphereObject",
+    "SurfaceObject",
+    "TorusObject",
+    "VectorObject",
+    "VolMeshObject",
+]
