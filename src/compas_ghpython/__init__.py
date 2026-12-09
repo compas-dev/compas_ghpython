@@ -13,7 +13,7 @@ except ImportError:
     # We're not running inside Grasshopper, fail silently
     pass
 
-__version__ = "3.0.0.dev0"
+__version__ = "2.15.0"
 
 __all_plugins__ = [
     "compas_ghpython.install",

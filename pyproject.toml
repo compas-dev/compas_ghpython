@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "compas_ghpython"
-version = "3.0.0.dev0"
+dynamic = ["version"]
 description = "Grasshopper integration for the COMPAS framework"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -18,11 +18,21 @@ classifiers = [
     "Programming Language :: Python :: 3.9",
     "Topic :: Scientific/Engineering",
 ]
-dependencies = ["compas>=3,<4", "compas_rhino>=3.0.0.dev0,<4"]
+dependencies = ["compas>=3,<4", "compas_rhino>=3,<4"]
 
-[project.optional-dependencies]
-dev = ["build", "invoke", "pytest", "ruff", "twine", "tomli; python_version < '3.11'"]
-docs = ["mkdocs>=1.6,<2"]
+[project.urls]
+Homepage = "https://compas.dev/compas_ghpython"
+Documentation = "https://compas.dev/compas_ghpython"
+Repository = "https://github.com/compas-dev/compas_ghpython"
+Changelog = "https://github.com/compas-dev/compas_ghpython/blob/main/CHANGELOG.md"
+Issues = "https://github.com/compas-dev/compas_ghpython/issues"
+
+[dependency-groups]
+dev = ["build", "invoke", "pytest", "ruff", "twine"]
+docs = ["mike", "mkdocs-material", "mkdocstrings[python]"]
+
+[tool.setuptools.dynamic]
+version = { attr = "compas_ghpython.__version__" }
 
 [tool.setuptools]
 package-dir = {"" = "src"}
@@ -55,3 +65,19 @@ force-single-line = true
 
 [project.entry-points."compas.plugins"]
 compas_ghpython = "compas_ghpython._plugins"
+
+[tool.bumpversion]
+current_version = "2.15.0"
+message = "Bump version to {new_version}"
+commit = true
+tag = true
+
+[[tool.bumpversion.files]]
+filename = "src/compas_ghpython/__init__.py"
+search = '__version__ = "{current_version}"'
+replace = '__version__ = "{new_version}"'
+
+[[tool.bumpversion.files]]
+filename = "CHANGELOG.md"
+search = "## Unreleased"
+replace = "## [{new_version}] {now:%Y-%m-%d}"
