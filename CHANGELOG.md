@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Remove the IronPython Grasshopper components in `compas_ghpython.components`, with their `install_userobjects` and `uninstall_userobjects` helpers, and the `compas_ghpython.install` and `compas_ghpython.uninstall` hooks, which COMPAS 3 no longer loads. The CPython components in `components_cpython` replace them, through the Yak package.
 - Build the Rhino 8 CPython Grasshopper user objects and their Yak package in CI. Releases attach both to the GitHub release and publish the package to Yak; the `yak` workflow also publishes a tag to the Yak test server. The IronPython components are no longer built.
 - Require `compas_ghpython` instead of `compas>=2.14.1` in the headers of the CPython Grasshopper components, so Rhino installs the COMPAS 3 packages. Releases bump the minimum version in the headers.
 - Leave meshes, polygons, polyhedra and volmeshes uncolored unless the scene object has a color other than the default white, so they show the Grasshopper preview instead of flat white vertex colors.

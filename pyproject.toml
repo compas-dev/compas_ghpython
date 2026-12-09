@@ -50,7 +50,7 @@ include = ["compas_ghpython", "compas_ghpython.*"]
 namespaces = false
 
 [tool.setuptools.package-data]
-"compas_ghpython" = ["**/*.png", "**/*.json", "**/*.yml", "components/*/*.py", "components_cpython/*/*.py", "**/*.ghuser"]
+"compas_ghpython" = ["**/*.png", "**/*.json", "**/*.yml", "components_cpython/*/*.py", "**/*.ghuser"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

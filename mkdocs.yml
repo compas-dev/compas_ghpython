@@ -106,7 +106,6 @@ nav:
   - API Reference:
       - compas_ghpython: api/compas_ghpython.md
       - compas_ghpython.scene: api/compas_ghpython.scene.md
-      - compas_ghpython.components: api/compas_ghpython.components.md
       - compas_ghpython.drawing: api/compas_ghpython.drawing.md
       - compas_ghpython.sets: api/compas_ghpython.sets.md
       - compas_ghpython.timer: api/compas_ghpython.timer.md
