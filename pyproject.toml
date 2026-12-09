@@ -27,6 +27,9 @@ Repository = "https://github.com/compas-dev/compas_ghpython"
 Changelog = "https://github.com/compas-dev/compas_ghpython/blob/main/CHANGELOG.md"
 Issues = "https://github.com/compas-dev/compas_ghpython/issues"
 
+[project.entry-points."compas.plugins"]
+compas_ghpython = "compas_ghpython._plugins"
+
 [dependency-groups]
 dev = ["build", "invoke", "pytest", "ruff", "twine"]
 docs = ["mike", "mkdocs-material", "mkdocstrings[python]"]
@@ -62,9 +65,6 @@ select = ["E", "F", "I"]
 
 [tool.ruff.lint.isort]
 force-single-line = true
-
-[project.entry-points."compas.plugins"]
-compas_ghpython = "compas_ghpython._plugins"
 
 [tool.bumpversion]
 current_version = "2.15.0"
