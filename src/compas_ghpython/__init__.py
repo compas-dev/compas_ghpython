@@ -15,12 +15,6 @@ except ImportError:
 
 __version__ = "2.15.0"
 
-__all_plugins__ = [
-    "compas_ghpython.install",
-    "compas_ghpython.uninstall",
-    "compas_ghpython.scene",
-]
-
 
 # =============================================================================
 # General Helpers
