@@ -38,11 +38,6 @@ class MeshObject(GHSceneObject):
     def draw(self):
         """Draw the mesh.
 
-        Parameters
-        ----------
-        color : tuple[int, int, int] | tuple[float, float, float] | :class:`compas.colors.Color`, optional
-            The color of the mesh.
-
         Returns
         -------
         list[:rhino:`Rhino.Geometry.Mesh`]

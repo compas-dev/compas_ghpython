@@ -40,8 +40,8 @@ def create_id(component, name):
 
     Parameters
     ----------
-    components : `ghpythonlib.componentbase.executingcomponent`
-        The components instance. Use `self` in advanced (SDK) mode and `ghenv.Components` otherwise.
+    component : `ghpythonlib.componentbase.executingcomponent`
+        The component instance. Use `self` in advanced (SDK) mode and `ghenv.Component` otherwise.
     name : str
         A user chosen prefix for the identifier.
 

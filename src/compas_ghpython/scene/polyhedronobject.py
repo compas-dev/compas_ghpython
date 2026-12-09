@@ -10,11 +10,6 @@ class PolyhedronObject(GHSceneObject):
     def draw(self):
         """Draw the polyhedron associated with the scene object.
 
-        Parameters
-        ----------
-        color : tuple[int, int, int] | tuple[float, float, float] | :class:`compas.colors.Color`, optional
-            The RGB color of the line.
-
         Returns
         -------
         list[:rhino:`Rhino.Geometry.Mesh`]
