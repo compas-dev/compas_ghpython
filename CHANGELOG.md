@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Run CI and releases with `compas-actions` v2: lint, tests on Python 3.9 to 3.14, and distribution checks on every pull request; release pull requests from the `prepare release` workflow; publishing to PyPI with trusted publishing, a GitHub release and versioned docs when a release pull request merges.
 - Manage the project with uv: dependency groups replace the `dev` and `docs` extras. The version is read from `compas_ghpython.__version__` and bumped with bump-my-version, starting from `2.15.0`, the version the extracted code reported. Require `compas_rhino>=3,<4`.
 - Register a detector for the `"Grasshopper"` context, so `Scene()` selects it inside Grasshopper components again, while Rhino scripts get `"Rhino"`.
 - Draw scenes through `draw` and `clear` operations of the `"Grasshopper"` context, for the stable scene objects of COMPAS core. The classes in `compas_ghpython.scene` become transient conversion helpers, and scene objects no longer take the `disjoint` or `domain` options.
