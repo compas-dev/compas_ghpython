@@ -76,3 +76,16 @@ def test_scene_detects_the_grasshopper_context_in_components(monkeypatch):
     # Grasshopper components replace the Rhino document with a proxy document.
     monkeypatch.setattr(scriptcontext, "doc", object())
     assert Scene().context == "Grasshopper"
+
+
+def test_default_color_keeps_the_grasshopper_preview():
+    mesh = Mesh.from_meshgrid(dx=1, nx=2)
+    drawn = Scene(context="Grasshopper").add(mesh).draw()
+    assert drawn[0].VertexColors.Count == 0
+
+
+@pytest.mark.parametrize("item", [Mesh.from_meshgrid(dx=1, nx=2), g.Polygon([[0, 0, 0], [1, 0, 0], [1, 1, 0]])], ids=lambda item: type(item).__name__)
+def test_explicit_color_is_drawn_as_vertex_colors(item):
+    drawn = Scene(context="Grasshopper").add(item, color=(0, 146, 210)).draw()
+    assert drawn[0].VertexColors.Count == drawn[0].Vertices.Count
+    assert drawn[0].VertexColors[0].B == 210

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Leave meshes, polygons, polyhedra and volmeshes uncolored unless the scene object has a color other than the default white, so they show the Grasshopper preview instead of flat white vertex colors.
 - Remove `compas_ghpython.__all_plugins__`, which COMPAS 3 no longer reads. Plugins are registered through the `compas.plugins` entry points.
 - Update the end year of the copyright in `LICENSE` to 2026.
 - Rewrite the installation, development and release instructions for the PyPI package and uv, and drop the pre-release development notes and versions.

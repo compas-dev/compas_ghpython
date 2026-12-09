@@ -2,6 +2,7 @@
 from compas_rhino import conversions
 
 from .sceneobject import GHSceneObject
+from .sceneobject import preview_color
 
 
 class PolyhedronObject(GHSceneObject):
@@ -16,7 +17,7 @@ class PolyhedronObject(GHSceneObject):
             List of created Rhino mesh.
 
         """
-        color = self.surfacecolor
+        color = preview_color(self.surfacecolor)
         # Polyhedra and polygonal surfaces convert directly; planar regions through their polygonal surface.
         polygonal = self.geometry if hasattr(self.geometry, "to_vertices_and_faces") else self.geometry.to_polygonal_surface()
         vertices, faces = polygonal.to_vertices_and_faces()

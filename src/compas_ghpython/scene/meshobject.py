@@ -2,6 +2,7 @@
 from compas_rhino import conversions
 
 from .sceneobject import GHSceneObject
+from .sceneobject import preview_color
 
 
 def _create_ngon(vertex_count):
@@ -66,7 +67,7 @@ class MeshObject(GHSceneObject):
             geometry = conversions.vertices_and_faces_to_rhino(
                 vertices,
                 faces,
-                color=self.color,
+                color=preview_color(self.color),
                 vertexcolors=vertexcolors,
                 facecolors=facecolors,
                 disjoint=self.disjoint,
@@ -145,7 +146,7 @@ class MeshObject(GHSceneObject):
 
         if faces:
             for face in faces:
-                color = self.facecolor[face]  # type: ignore
+                color = preview_color(self.facecolor[face])  # type: ignore
                 vertices = [self.mesh.vertex_attributes(vertex, "xyz") for vertex in self.mesh.face_vertices(face)]  # type: ignore
                 facet = _create_ngon(len(vertices))
 
