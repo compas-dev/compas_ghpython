@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Update the end year of the copyright in `LICENSE` to 2026.
 - Rewrite the installation, development and release instructions for the PyPI package and uv, and drop the pre-release development notes and versions.
 - Build the docs with MkDocs Material, an API reference from the docstrings, and versions deployed with mike, with the COMPAS logo, favicon and version selector of the COMPAS docs.
 - Fix the documented parameters of `create_id`, `MeshObject.draw` and `PolyhedronObject.draw`.
