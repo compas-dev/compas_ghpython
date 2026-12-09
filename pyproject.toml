@@ -33,6 +33,8 @@ compas_ghpython = "compas_ghpython._plugins"
 [dependency-groups]
 dev = ["build", "invoke", "pytest", "ruff", "twine"]
 docs = ["mike", "mkdocs-material", "mkdocstrings[python]"]
+# Builds and publishes the Yak package of the Grasshopper user objects.
+yak = ["compas_invocations2", "invoke", "requests"]  # compas_invocations2 imports requests without declaring it
 
 [tool.setuptools.dynamic]
 version = { attr = "compas_ghpython.__version__" }

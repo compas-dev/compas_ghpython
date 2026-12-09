@@ -12,5 +12,6 @@
   `tests/test_compas3.py`; see [migration notes](docs/migration.md) for gaps.
 - Migrate the archived Sphinx guides to the docs, and add docstrings to the undocumented API.
 - Expand Ruff coverage to restored sources as they are modernized.
-- Decide how to retire IronPython components and distribute CPython user objects
-  and Yak assets. Exercise real Grasshopper definitions and preview lifecycle.
+- Retire the IronPython components in `components/`; only the CPython ones in
+  `components_cpython/` are built and published.
+- Exercise real Grasshopper definitions and the preview lifecycle.

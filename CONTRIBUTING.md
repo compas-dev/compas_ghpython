@@ -29,4 +29,16 @@ original authorship, extraction tag and commit maps.
    a `release/vX.Y.Z` pull request that bumps the version and the changelog.
 2. Merging that pull request runs the checks, publishes to PyPI with trusted
    publishing from the `pypi` environment, creates the GitHub release and
-   deploys the versioned docs with mike.
+   deploys the versioned docs with mike. It also builds the Grasshopper user
+   objects and their Yak package, attaches both to the GitHub release, and
+   publishes the package to Yak with the `YAK_DF_TOKEN` secret.
+
+The component headers require `compas_ghpython>=` the current version, and the
+release bumps them with the rest of the version. To try a package on the Yak
+test server first, run the `yak` workflow on a tag with `test`.
+
+To build the Yak package locally from user objects in `dist/ghuser`:
+
+```bash
+uv run --group yak invoke yakerize
+```

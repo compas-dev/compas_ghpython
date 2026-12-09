@@ -70,3 +70,7 @@ jobs:
       - run: uv build
       - run: uv run python scripts/verify_distribution.py
       - run: uv run twine check dist/*
+
+  # Builds the Grasshopper user objects and their Yak package, without publishing.
+  yak:
+    uses: ./.github/workflows/yak.yml

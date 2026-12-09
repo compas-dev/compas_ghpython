@@ -15,6 +15,16 @@ Rhino installs the package and its dependencies, including `compas` and
 `compas_rhino`, from PyPI the first time the component runs. IronPython
 components are not supported.
 
+## COMPAS components
+
+The COMPAS Grasshopper components (Info, From JSON, To JSON, To Rhino Geometry
+and RPC Call) are distributed through Rhino's package manager. In Rhino 8, run
+`PackageManager`, search for `compas` and install it. The components install
+`compas_ghpython` from PyPI the first time they run.
+
+Each release also attaches the `.ghuser` files and the `.yak` package to its
+[GitHub release](https://github.com/compas-dev/compas_ghpython/releases).
+
 ## Outside Grasshopper
 
 ```bash

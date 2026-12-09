@@ -83,3 +83,17 @@ jobs:
           github-token: ${{ github.token }}
           python-version: "3.13"
           dependency-groups: docs
+
+  # Attaches the Grasshopper user objects and their Yak package to the release,
+  # and publishes the package to Yak.
+  yak:
+    needs: [release-change, github-release]
+    if: needs.release-change.outputs.is-release == 'true'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/yak.yml
+    with:
+      ref: ${{ needs.release-change.outputs.tag }}
+      release-tag: ${{ needs.release-change.outputs.tag }}
+      server: prod
+    secrets: inherit
