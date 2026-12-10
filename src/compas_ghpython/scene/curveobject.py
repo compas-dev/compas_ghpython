@@ -1,11 +1,9 @@
-
-from compas.scene import GeometryObject
 from compas_rhino import conversions
 
 from .sceneobject import GHSceneObject
 
 
-class CurveObject(GHSceneObject, GeometryObject):
+class CurveObject(GHSceneObject):
     """Scene object for drawing curves."""
 
     def draw(self):

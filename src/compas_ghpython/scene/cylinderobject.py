@@ -1,11 +1,10 @@
 
-from compas.scene import GeometryObject
 from compas_rhino import conversions
 
 from .sceneobject import GHSceneObject
 
 
-class CylinderObject(GHSceneObject, GeometryObject):
+class CylinderObject(GHSceneObject):
     """Scene object for drawing cylinder shapes."""
 
     def draw(self):

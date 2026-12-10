@@ -1,4 +1,4 @@
-# r: compas>=2.14.1
+# r: compas_ghpython>=2.15.0
 """
 Deserializes JSON into COMPAS objects.
 

@@ -1,11 +1,10 @@
 
-from compas.scene import GeometryObject
 from compas_rhino import conversions
 
 from .sceneobject import GHSceneObject
 
 
-class BrepObject(GHSceneObject, GeometryObject):
+class BrepObject(GHSceneObject):
     """A Scene object for drawing a brep in Grasshopper."""
 
     def draw(self):

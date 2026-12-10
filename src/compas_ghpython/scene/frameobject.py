@@ -1,30 +1,27 @@
 
-from compas.scene import GeometryObject
 from compas_rhino import conversions
 
 from .sceneobject import GHSceneObject
 
 
-class FrameObject(GHSceneObject, GeometryObject):
+class FrameObject(GHSceneObject):
     """Scene object for drawing frames.
 
     Parameters
     ----------
-    scale : float, optional
-        The scale of the vectors representing the axes of the frame.
-    **kwargs : dict, optional
-        Additional keyword arguments.
+    sceneobject : :class:`compas.scene.FrameObject`
+        The stable scene object to draw.
 
     Attributes
     ----------
     scale : float
-        Scale factor that controls the length of the axes.
+        The length of the axes, taken from the ``size`` of the scene object.
 
     """
 
-    def __init__(self, scale=1.0, **kwargs):
-        super(FrameObject, self).__init__(**kwargs)
-        self.scale = scale
+    def __init__(self, sceneobject):
+        super().__init__(sceneobject)
+        self.scale = sceneobject.size
 
     def draw(self):
         """Draw the frame.

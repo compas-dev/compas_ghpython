@@ -1,0 +1,91 @@
+name: yak
+
+# Builds the Rhino 8 CPython Grasshopper user objects and their Yak package.
+# Pull requests build both to catch problems; the release workflow also attaches
+# them to the GitHub release and publishes the package to Yak. Run it manually to
+# publish a tag to the Yak test server, or to republish it.
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: Git ref to build
+        type: string
+        default: ""
+      release-tag:
+        description: GitHub release to attach the user objects and the Yak package to
+        type: string
+        default: ""
+      server:
+        description: Yak server to publish to (none, test or prod)
+        type: string
+        default: none
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Git ref to build, for example v3.0.0
+        required: true
+      server:
+        description: Yak server to publish to
+        type: choice
+        options: [test, prod]
+        default: test
+
+# Permissions come from the caller: the release workflow grants contents: write
+# to attach the files to the release; pull request builds only read.
+
+jobs:
+  yak:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+
+      - uses: compas-dev/compas-actions/ghpython-components@v2
+        with:
+          source: src/compas_ghpython/components_cpython
+          target: dist/ghuser
+          prefix: "COMPAS: "
+
+      - uses: compas-dev/compas-actions/setup-python@v2
+        with:
+          python-version: "3.13"
+          dependency-groups: yak
+          extras: ""
+
+      - name: Create the Yak package
+        run: uv run invoke yakerize --gh-components-dir dist/ghuser
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: grasshopper-user-objects
+          path: |
+            dist/ghuser/*.ghuser
+            dist/yak_package/*.yak
+          if-no-files-found: error
+
+      - name: Attach to the GitHub release
+        if: inputs.release-tag != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release-tag }}
+        run: |
+          Compress-Archive -Path dist/ghuser/*.ghuser -DestinationPath dist/compas_ghpython-ghuser.zip
+          gh release upload $env:RELEASE_TAG dist/compas_ghpython-ghuser.zip (Get-ChildItem dist/yak_package/*.yak).FullName --repo $env:GITHUB_REPOSITORY --clobber
+
+      - name: Publish to Yak
+        if: inputs.server == 'test' || inputs.server == 'prod'
+        shell: pwsh
+        env:
+          YAK_TOKEN: ${{ secrets.YAK_DF_TOKEN }}
+          SERVER: ${{ inputs.server }}
+        run: |
+          $package = (Get-ChildItem dist/yak_package/*.yak).FullName
+          if ($env:SERVER -eq "test") {
+            uv run invoke publish-yak --yak-file $package --test-server
+          } else {
+            uv run invoke publish-yak --yak-file $package
+          }

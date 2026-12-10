@@ -1,11 +1,10 @@
 
-from compas.scene import GeometryObject
 from compas_rhino import conversions
 
 from .sceneobject import GHSceneObject
 
 
-class TorusObject(GHSceneObject, GeometryObject):
+class TorusObject(GHSceneObject):
     """Scene object for drawing torus shapes."""
 
     def draw(self):

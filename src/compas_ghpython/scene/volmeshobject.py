@@ -1,8 +1,8 @@
 
-from compas.scene import VolMeshObject as BaseVolMeshObject
 from compas_rhino import conversions
 
 from .sceneobject import GHSceneObject
+from .sceneobject import preview_color
 
 
 def _create_ngon(vertex_count):
@@ -15,7 +15,7 @@ def _create_ngon(vertex_count):
     return list(range(vertex_count))
 
 
-class VolMeshObject(GHSceneObject, BaseVolMeshObject):
+class VolMeshObject(GHSceneObject):
     """Scene object for drawing volmesh data structures."""
 
     def draw(self):
@@ -88,7 +88,7 @@ class VolMeshObject(GHSceneObject, BaseVolMeshObject):
         faces = list(self.volmesh.faces()) if self.show_faces is True else self.show_faces or []
 
         for face in faces:
-            color = self.facecolor[face]
+            color = preview_color(self.facecolor[face])
             vertices = [self.vertex_xyz[vertex] for vertex in self.volmesh.face_vertices(face)]
             facet = _create_ngon(len(vertices))
             if facet:
@@ -109,7 +109,7 @@ class VolMeshObject(GHSceneObject, BaseVolMeshObject):
         cells = list(self.volmesh.cells()) if self.show_cells is True else self.show_cells or []
 
         for cell in cells:
-            color = self.cellcolor[cell]
+            color = preview_color(self.cellcolor[cell])
 
             vertices = self.volmesh.cell_vertices(cell)
             faces = self.volmesh.cell_faces(cell)

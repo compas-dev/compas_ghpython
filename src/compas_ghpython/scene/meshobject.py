@@ -1,8 +1,8 @@
 
-from compas.scene import MeshObject as BaseMeshObject
 from compas_rhino import conversions
 
 from .sceneobject import GHSceneObject
+from .sceneobject import preview_color
 
 
 def _create_ngon(vertex_count):
@@ -15,15 +15,15 @@ def _create_ngon(vertex_count):
     return list(range(vertex_count))
 
 
-class MeshObject(GHSceneObject, BaseMeshObject):
+class MeshObject(GHSceneObject):
     """Scene object for drawing mesh data structures.
 
     Parameters
     ----------
+    sceneobject : :class:`compas.scene.MeshObject`
+        The stable scene object to draw.
     disjoint : bool, optional
         Draw the mesh as disjoint faces.
-    **kwargs : dict, optional
-        Additional keyword arguments.
 
     Attributes
     ----------
@@ -32,17 +32,12 @@ class MeshObject(GHSceneObject, BaseMeshObject):
 
     """
 
-    def __init__(self, disjoint=False, **kwargs):
-        super(MeshObject, self).__init__(**kwargs)
+    def __init__(self, sceneobject, disjoint=False):
+        super().__init__(sceneobject)
         self.disjoint = disjoint
 
     def draw(self):
         """Draw the mesh.
-
-        Parameters
-        ----------
-        color : tuple[int, int, int] | tuple[float, float, float] | :class:`compas.colors.Color`, optional
-            The color of the mesh.
 
         Returns
         -------
@@ -72,7 +67,7 @@ class MeshObject(GHSceneObject, BaseMeshObject):
             geometry = conversions.vertices_and_faces_to_rhino(
                 vertices,
                 faces,
-                color=self.color,
+                color=preview_color(self.color),
                 vertexcolors=vertexcolors,
                 facecolors=facecolors,
                 disjoint=self.disjoint,
@@ -151,7 +146,7 @@ class MeshObject(GHSceneObject, BaseMeshObject):
 
         if faces:
             for face in faces:
-                color = self.facecolor[face]  # type: ignore
+                color = preview_color(self.facecolor[face])  # type: ignore
                 vertices = [self.mesh.vertex_attributes(vertex, "xyz") for vertex in self.mesh.face_vertices(face)]  # type: ignore
                 facet = _create_ngon(len(vertices))
 

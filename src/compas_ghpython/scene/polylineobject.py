@@ -1,11 +1,10 @@
 
-from compas.scene import GeometryObject
 from compas_rhino import conversions
 
 from .sceneobject import GHSceneObject
 
 
-class PolylineObject(GHSceneObject, GeometryObject):
+class PolylineObject(GHSceneObject):
     """Scene object for drawing polylines."""
 
     def draw(self):

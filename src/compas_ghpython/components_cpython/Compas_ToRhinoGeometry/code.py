@@ -1,4 +1,4 @@
-# r: compas>=2.14.1
+# r: compas_ghpython>=2.15.0
 """
 Draws COMPAS geometry in Grasshopper.
 
@@ -8,7 +8,7 @@ from typing import Any
 
 import Grasshopper
 
-from compas.scene import SceneObject
+from compas.scene import Scene
 
 
 class CompasToRhinoGeometry(Grasshopper.Kernel.GH_ScriptInstance):
@@ -16,4 +16,4 @@ class CompasToRhinoGeometry(Grasshopper.Kernel.GH_ScriptInstance):
         if not cg:
             return None
 
-        return SceneObject(item=cg).draw()
+        return Scene(context="Grasshopper").add(cg).draw()

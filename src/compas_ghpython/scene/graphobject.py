@@ -1,11 +1,10 @@
 
-from compas.scene import GraphObject as BaseGraphObject
 from compas_rhino import conversions
 
 from .sceneobject import GHSceneObject
 
 
-class GraphObject(GHSceneObject, BaseGraphObject):
+class GraphObject(GHSceneObject):
     """Scene object for drawing graph data structures."""
 
     def draw(self):

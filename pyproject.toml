@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "compas_ghpython"
-version = "2.15.0"
+dynamic = ["version"]
 description = "Grasshopper integration for the COMPAS framework"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.9"
 license = {file = "LICENSE"}
 authors = [{name = "COMPAS Association"}]
 keywords = ["compas", "architecture", "engineering", "grasshopper"]
@@ -15,14 +15,29 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.9",
     "Topic :: Scientific/Engineering",
 ]
-dependencies = ["compas>=2.15,<3", "compas_rhino>=2.15,<3"]
+dependencies = ["compas>=3,<4", "compas_rhino>=3,<4"]
 
-[project.optional-dependencies]
+[project.urls]
+Homepage = "https://compas.dev/compas_ghpython"
+Documentation = "https://compas.dev/compas_ghpython"
+Repository = "https://github.com/compas-dev/compas_ghpython"
+Changelog = "https://github.com/compas-dev/compas_ghpython/blob/main/CHANGELOG.md"
+Issues = "https://github.com/compas-dev/compas_ghpython/issues"
+
+[project.entry-points."compas.plugins"]
+compas_ghpython = "compas_ghpython._plugins"
+
+[dependency-groups]
 dev = ["build", "invoke", "pytest", "ruff", "twine"]
-docs = ["mkdocs>=1.6,<2"]
+docs = ["mike", "mkdocs-material", "mkdocstrings[python]"]
+# Builds and publishes the Yak package of the Grasshopper user objects.
+yak = ["compas_invocations2", "invoke", "requests"]  # compas_invocations2 imports requests without declaring it
+
+[tool.setuptools.dynamic]
+version = { attr = "compas_ghpython.__version__" }
 
 [tool.setuptools]
 package-dir = {"" = "src"}
@@ -35,7 +50,7 @@ include = ["compas_ghpython", "compas_ghpython.*"]
 namespaces = false
 
 [tool.setuptools.package-data]
-"compas_ghpython" = ["**/*.png", "**/*.json", "**/*.yml", "components/*/*.py", "components_cpython/*/*.py", "**/*.ghuser"]
+"compas_ghpython" = ["**/*.png", "**/*.json", "**/*.yml", "components_cpython/*/*.py", "**/*.ghuser"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -43,7 +58,7 @@ addopts = ["-ra", "--strict-markers", "--tb=short"]
 
 [tool.ruff]
 line-length = 179
-target-version = "py312"
+target-version = "py39"
 # The recovered sources are intentionally unchanged; expand lint coverage during migration.
 include = ["tasks.py", "tests/**/*.py", "scripts/**/*.py"]
 
@@ -68,3 +83,8 @@ replace = '__version__ = "{new_version}"'
 filename = "CHANGELOG.md"
 search = "## Unreleased"
 replace = "## [{new_version}] {now:%Y-%m-%d}"
+
+[[tool.bumpversion.files]]
+glob = "src/compas_ghpython/components_cpython/*/code.py"
+search = "# r: compas_ghpython>={current_version}"
+replace = "# r: compas_ghpython>={new_version}"

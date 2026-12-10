@@ -1,11 +1,11 @@
 
-from compas.scene import GeometryObject
 from compas_rhino import conversions
 
 from .sceneobject import GHSceneObject
+from .sceneobject import preview_color
 
 
-class PolygonObject(GHSceneObject, GeometryObject):
+class PolygonObject(GHSceneObject):
     """Scene object for drawing polygons."""
 
     def draw(self):
@@ -16,7 +16,7 @@ class PolygonObject(GHSceneObject, GeometryObject):
         list[:rhino:`Rhino.Geometry.Mesh`]
 
         """
-        color = self.surfacecolor
+        color = preview_color(self.surfacecolor)
         vertices = self.geometry.vertices
         faces = self.geometry.faces
 
