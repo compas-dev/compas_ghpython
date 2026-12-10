@@ -1,4 +1,4 @@
-# r: compas_ghpython>=2.15.0
+# r: compas_ghpython>=3.0.0
 """
 Remote Procedure Call: to invoke Python functions outside of Rhino, in the context of the CPython interpreter.
 
