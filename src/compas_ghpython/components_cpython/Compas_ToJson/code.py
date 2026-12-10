@@ -1,4 +1,4 @@
-# r: compas_ghpython>=2.15.0
+# r: compas_ghpython>=3.0.0
 """
 Serializes COMPAS objects to JSON.
 

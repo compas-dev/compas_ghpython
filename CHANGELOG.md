@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Added
+
+### Changed
+
+### Removed
+
+
+## [3.0.0] 2026-12-10
+
 - Remove `get_grasshopper_managedplugin_path`, `get_grasshopper_library_path`, `get_grasshopper_userobjects_path` and `fetch_ghio_lib`, which served the removed installers and IronPython component builds, and relied on the Rhino path helpers removed from `compas_rhino`.
 - Remove the IronPython Grasshopper components in `compas_ghpython.components`, with their `install_userobjects` and `uninstall_userobjects` helpers, and the `compas_ghpython.install` and `compas_ghpython.uninstall` hooks, which COMPAS 3 no longer loads. The CPython components in `components_cpython` replace them, through the Yak package.
 - Build the Rhino 8 CPython Grasshopper user objects and their Yak package in CI. Releases attach both to the GitHub release and publish the package to Yak; the `yak` workflow also publishes a tag to the Yak test server. The IronPython components are no longer built.
